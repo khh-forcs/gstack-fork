@@ -12,7 +12,7 @@
  * at all, the head file is a bootstrap and runs as written. `sealed` is not
  * compared: its guard reads the base branch's copy itself.
  */
-import { spawnSync } from 'node:child_process';
+import { spawnSync } from '../spawn-sync';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { GENERATED_PATH } from '../regen';
@@ -20,7 +20,7 @@ import { PREGATE_CONFIG_PATH, loadConfigFromHead, parseConfig, type ConfigLoad, 
 
 type Loaded = Exclude<ConfigLoad, { unavailable: true }>;
 
-const FROZEN = ['runner', 'empty_lanes', 'selection', 'warn', 'strays', 'local', 'guards', 'serial_patterns', 'price_file', 'stall_timeout_s', 'timeout_s', 'remote_gate', 'allowlist'] as const;
+const FROZEN = ['runner', 'empty_lanes', 'selection', 'warn', 'strays', 'local', 'local_skip', 'guards', 'serial_patterns', 'price_file', 'stall_timeout_s', 'timeout_s', 'remote_gate', 'allowlist'] as const;
 
 const canonical = (v: unknown): unknown => {
   if (Array.isArray(v)) return v.map(canonical).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
